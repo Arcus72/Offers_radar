@@ -1,6 +1,6 @@
 from components.OffersScraper import OffersScraper
 from schemas.RawOfferData import RawOfferData
-
+import json
 from typing import Literal
 from pipeline.PipelineTemplate import PipelineTemplate
 
@@ -78,7 +78,6 @@ class OffersCollector(PipelineTemplate):
                 if offer is None:
                     print("Scalping -> Failed to fetch data. Skipping.")
                     continue
-
                 self.new_offers.append(RawOfferData(**offer.get_all_data()))
                 self.collected_offers_id.add(offer_id)
 
@@ -87,12 +86,11 @@ class OffersCollector(PipelineTemplate):
 
             page += 1
 
-        return
 
     def transform(self):
         return
 
 
-    def load(self) -> list[int]:
+    def load(self):
         saved = self.db.insert_many(self.new_offers, table=self.TABLE)
         print(f"Saved {len(saved)} new offers to database")

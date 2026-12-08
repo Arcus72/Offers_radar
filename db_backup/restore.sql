@@ -2,7 +2,9 @@
 -- Run: docker compose exec db psql -U postgres -d accdata -f /db_backup/restore.sql
 BEGIN;
 
-CREATE TABLE IF NOT EXISTS offers (
+DROP TABLE IF EXISTS offers CASCADE;
+
+CREATE TABLE offers (
     added_date DATE,
     type VARCHAR(100),
     city VARCHAR(100),

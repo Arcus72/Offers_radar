@@ -7,6 +7,11 @@ The system is split into **two primary modules**:
 1. **Pipeline**: Automated ETL process for scraping, data extraction with LLM, price estimation, and ML model training.
 2. **Chatbot**: Conversational agent operating on a state-graph architecture (LangGraph) to process user search preferences and recommend listings.
 
+## 0. SOON:
+- Gemini model evaluation with mlflow
+- Gemini model for data scrutinization evaluation with mlflow
+- Frontend and api server (Fast api)
+
 ## 1. Pipeline Module
 
 The **Pipeline** runs automated data processing steps built on `PipelineTemplate` (`extract` → `transform` → `load`):
@@ -17,7 +22,7 @@ The **Pipeline** runs automated data processing steps built on `PipelineTemplate
 | 2\. Collect | `OffersCollector`        | Scrapes the newest listings into the temporary `raw_offers` table.                                                                        |
 | 3\. Format  | `OffersFormatter`        | An LLM (Gemini API) extracts ~50 structured fields from descriptions (area, rooms, floor, heating, amenities) and saves them to `offers`. |
 | 4\. Predict | `OffersPricePredictor`   | Predicts the `market_price` for offers using the trained machine learning model.                                                          |
-| 5\. Train   | `OffersPredictorTrainer` | Retrains the price model on all stored offers and saves the artifact to `scanner/model/pipeline.joblib`.                                  |
+| 5\. Train   | `OffersPredictorTrainer` | Retrains the price model with **MLflow** to find the best model which is then registered.                                  |
 
 Comparing `price` with `market_price` highlights whether an offer is under- or overpriced.
 
@@ -122,7 +127,7 @@ docker compose exec db psql -U postgres -d accdata -f /db_backup/restore.sql
 ## Project Structure
 
 ```
-├── Docker/                  # Service compose files (airflow, chatbot, postgres, scanner)
+├── Docker/                  # Service compose files (airflow, chatbot, postgres, scanner, MLflow)
 ├── chatbot/                 # Conversational AI Agent module (LangGraph)
 │   ├── Dockerfile
 │   ├── pyproject.toml

@@ -7,3 +7,5 @@ include:
     project_directory: .
   - path: Docker/chatbot.compose.yaml
     project_directory: .
+  - path: Docker/mlflow.compose.yaml
+    project_directory: .

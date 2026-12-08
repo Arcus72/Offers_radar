@@ -78,6 +78,7 @@ x-airflow-common: &airflow-common
     AIRFLOW_CONFIG: '/opt/airflow/config/airflow.cfg'
     # Lets the DAGs import components/, pipeline/ and schemas/ from the scanner mount below
     PYTHONPATH: /opt/airflow/scanner
+    MLFLOW_TRACKING_URI: ${MLFLOW_TRACKING_URI:-http://mlflow:5000}
   volumes:
     - ./scanner:/opt/airflow/scanner
     - ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags

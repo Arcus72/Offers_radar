@@ -21,8 +21,7 @@ if __name__ == "__main__":
     db_port = os.getenv('DB_PORT')
 
     UPDATE_PRICES = False
-    TRAIN_PIPELINE = False
-
+    TRAIN_PIPELINE = True
 
     with DatabaseManager(db_name, db_user, db_pass, db_host, db_port) as db:
 
@@ -32,7 +31,7 @@ if __name__ == "__main__":
 
         print("Scanning for new offers")
         db.clear_table(OffersCollector.TABLE)
-        OffersCollector(db, mode="NEW", limit=100).run()
+        OffersCollector(db, mode="NEW", limit=10).run()
 
         print("Formatting new offers")
         OffersFormatter(db).run()

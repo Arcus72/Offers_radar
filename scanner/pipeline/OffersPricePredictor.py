@@ -1,19 +1,17 @@
 from pathlib import Path
 import pandas as pd
-import joblib
-
-
-from schemas.OfferFormat import FiltersFormat
+import mlflow
 from pipeline.PipelineTemplate import PipelineTemplate
 
 
 class OffersPricePredictor(PipelineTemplate):
     TABLE = "offers"
-    PIPELINE_PATH = Path(__file__).parent.parent / "model" / "pipeline.joblib"
+    MODEL_NAME = "market-value-model"
 
     def __init__(self, db):
         self.db = db
-        self.pipeline = joblib.load(self.PIPELINE_PATH)
+        model_uri = f"models:/{self.MODEL_NAME}@production"
+        self.pipeline = mlflow.sklearn.load_model(model_uri)
         self.market_prices = []
 
     def extract(self):
